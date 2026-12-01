@@ -1,0 +1,141 @@
+
+<div class="dashboard-page">
+
+  <!-- Header -->
+  <header class="dashboard-header">
+
+    <div class="brand-logo">
+      <img src="/images/Charika Plus Travel Logo.png" alt="Charika Plus">
+    </div>
+
+    <div class="header-right">
+
+      <div class="user-profile">
+        <div class="user-avatar">IP</div>
+
+        <div class="user-details">
+          <h4>{{ userName }}</h4>
+          <p>{{ userEmail }}</p>
+        </div>
+      </div>
+
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-content">
+
+    <h1>Annual Staff Data Backup System</h1>
+
+    <section class="backup-section">
+
+      <h2>Backup and Process</h2>
+
+      <div class="backup-cards">
+
+        <!-- DB Table 01 -->
+        <div class="backup-card">
+
+          <h3>DB Table 01</h3>
+
+          <p class="card-description">
+            Back up historical staff information and records from previous
+            annual processing cycles to preserve important company data.
+          </p>
+
+          <div class="card-footer">
+
+            <div class="record-info">
+              <strong>6000</strong>
+              <span>Staff Records</span>
+            </div>
+
+            <span
+              class="status"
+              [class.complete]="table01Status === 'Complete'">
+              {{ table01Status }}
+            </span>
+
+            <button
+              class="backup-btn"
+              (click)="backupTable01()">
+              Backup the Files
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- DB Table 02 -->
+        <div class="backup-card">
+
+          <h3>DB Table 02</h3>
+
+          <p class="card-description">
+            Back up historical staff information and records from previous
+            annual processing cycles to preserve important company data.
+          </p>
+
+          <div class="card-footer">
+
+            <div class="record-info">
+              <strong>6000</strong>
+              <span>Staff Records</span>
+            </div>
+
+            <span
+              class="status"
+              [class.complete]="table02Status === 'Complete'">
+              {{ table02Status }}
+            </span>
+
+            <button
+              class="backup-btn"
+              (click)="backupTable02()">
+              Backup the Files
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Process Data -->
+        <div class="backup-card">
+
+          <h3>Process data</h3>
+
+          <p class="card-description">
+            Process the latest staff records and generate the annual employee
+            data report in Excel format for accurate record management.
+          </p>
+
+          <div class="card-footer">
+
+            <div class="process-notice">
+              <span class="notice-icon">ⓘ</span>
+              <span>Requires both backups to be completed</span>
+            </div>
+
+            <button
+              class="process-btn"
+              [disabled]="table01Status !== 'Complete' || table02Status !== 'Complete'"
+              (click)="startProcess()">
+              Start the process
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
