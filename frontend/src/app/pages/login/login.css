@@ -1,0 +1,224 @@
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  padding: 40px 5%;
+
+
+  background-image: url('/images/login\ background.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 465px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 100%;
+  padding: 45px 35px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .login-page {
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .login-container {
+    max-width: 420px;
+  }
+}
+
+
+
+/* Login panel */
+
+.login-container {
+  align-self: flex-start;  
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  padding: 45px 30px 35px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+/* Logo */
+
+.logo {
+  margin-bottom: 28px;
+}
+
+.logo img {
+  width: 165px;
+  max-height: 75px;
+  object-fit: contain;
+}
+
+/* Heading */
+
+.login-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 35px;
+}
+
+/* Input fields */
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 49px;
+  border: 1px solid #b9d2eb;
+  border-radius: 8px;
+  margin-bottom: 19px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #777;
+  pointer-events: none;
+}
+
+.input-group input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-left: 30px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.input-group input::placeholder {
+  color: #777;
+}
+
+.password-toggle {
+  border: none;
+  background: none;
+  color: #075da8;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Remember me and forgot password */
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  margin: 5px 0 30px;
+  color: #254f7c;
+}
+
+.login-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.login-options a,
+.signup-text a {
+  color: #075da8;
+  text-decoration: none;
+}
+
+/* Sign in button */
+
+.signin-button {
+  width: 75%;
+  height: 49px;
+  border: none;
+  border-radius: 8px;
+  background: #0785ed;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.signin-button:hover {
+  background: #006ac4;
+}
+
+/* Sign up */
+
+.signup-text {
+  margin-top: 18px;
+  font-size: 11px;
+  color: #777;
+}
+
+.message {
+  font-size: 12px;
+  color: #075da8;
+  margin-top: 12px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .login-page {
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+  }
+
+  .airline-brand {
+    display: none;
+  }
+
+  .login-container {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    padding: 35px 20px;
+  }
+
+  .login-options {
+    font-size: 10px;
+  }
+}
