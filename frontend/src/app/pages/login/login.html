@@ -4,31 +4,40 @@
     <div class="login-card">
 
       <div class="logo">
-        <img src="/images/Charika Plus Travel Logo.png" alt="Charika Plus Logo">
+        <img
+          src="/images/Charika Plus Travel Logo.png"
+          alt="Charika Plus Logo"
+        >
       </div>
 
-      <h2>WELCOME BACK</h2>
+      <h2>Annual Backup System</h2>
 
       <form (ngSubmit)="onSubmit()">
 
+        <!-- Email Address -->
         <div class="input-group">
           <span class="input-icon bi bi-envelope"></span>
+
           <input
             type="email"
             name="email"
             [(ngModel)]="email"
             placeholder="Email Address"
+            autocomplete="username"
             required
           >
         </div>
 
+        <!-- Password -->
         <div class="input-group">
-           <span class="input-icon bi bi-lock"></span>
+          <span class="input-icon bi bi-lock"></span>
+
           <input
             [type]="showPassword ? 'text' : 'password'"
             name="password"
             [(ngModel)]="password"
             placeholder="Password"
+            autocomplete="current-password"
             required
           >
 
@@ -41,6 +50,7 @@
           </button>
         </div>
 
+        <!-- Login Options -->
         <div class="login-options">
           <label>
             <input
@@ -56,14 +66,16 @@
           </a>
         </div>
 
+        <!-- Sign In -->
         <button type="submit" class="signin-button">
           Sign in
         </button>
 
         @if (message) {
-  <p class="message">{{ message }}</p>
-}
+          <p class="message">{{ message }}</p>
+        }
 
+        <!-- Sign Up -->
         <p class="signup-text">
           Don't have an account?
           <a href="#" (click)="$event.preventDefault()">Sign up</a>

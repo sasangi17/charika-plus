@@ -1,33 +1,10 @@
+<app-header
+  [userName]="userName"
+  [userEmail]="userEmail">
+</app-header>
 
 <div class="dashboard-page">
 
-  <!-- Header -->
-  <header class="dashboard-header">
-
-    <div class="brand-logo">
-      <img src="/images/Charika Plus Travel Logo.png" alt="Charika Plus">
-    </div>
-
-    <div class="header-right">
-
-      <div class="user-profile">
-        <div class="user-avatar">IP</div>
-
-        <div class="user-details">
-          <h4>{{ userName }}</h4>
-          <p>{{ userEmail }}</p>
-        </div>
-      </div>
-
-      <button class="logout-btn" (click)="logout()">
-        Logout
-      </button>
-
-    </div>
-
-  </header>
-
-  <!-- Main Content -->
   <main class="dashboard-content">
 
     <h1>Annual Staff Data Backup System</h1>
@@ -62,6 +39,7 @@
             </span>
 
             <button
+              type="button"
               class="backup-btn"
               (click)="backupTable01()">
               Backup the Files
@@ -95,6 +73,7 @@
             </span>
 
             <button
+              type="button"
               class="backup-btn"
               (click)="backupTable02()">
               Backup the Files
@@ -122,13 +101,20 @@
             </div>
 
             <button
+              type="button"
               class="process-btn"
-              [disabled]="table01Status !== 'Complete' || table02Status !== 'Complete'"
               (click)="startProcess()">
               Start the process
             </button>
 
           </div>
+
+          @if (errorMessage) {
+            <div class="validation-error">
+              <span class="error-icon">!</span>
+              {{ errorMessage }}
+            </div>
+          }
 
         </div>
 
@@ -139,3 +125,26 @@
   </main>
 
 </div>
+
+<!-- Processing Modal -->
+@if (showProcessingModal) {
+
+  <div class="processing-modal-backdrop">
+
+    <div
+      class="processing-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Employee Processing">
+
+      <app-processing
+        (close)="closeProcessingModal()">
+      </app-processing>
+
+    </div>
+
+  </div>
+
+}
+
+<app-footer></app-footer>

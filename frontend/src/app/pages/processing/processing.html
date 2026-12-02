@@ -1,1 +1,127 @@
-<p>processing works!</p>
+<main class="processing-container">
+
+  <!-- Modal Heading and Close Button -->
+  <div class="processing-modal-header">
+
+    <div class="page-heading">
+      <h2>Employee Processing</h2>
+      <p>Live employee data processing status</p>
+    </div>
+
+    <button
+      type="button"
+      class="close-modal-btn"
+      aria-label="Close processing modal"
+      title="Close"
+      (click)="closeModal()">
+      &times;
+    </button>
+
+  </div>
+
+  <!-- Overall Progress -->
+  <section class="progress-card">
+
+    <div class="card-heading">
+      <div>
+        <h3>Overall Processing Progress</h3>
+        <p>Processing employees one by one</p>
+      </div>
+
+      <span class="percentage">
+        {{ overallProgress }}%
+      </span>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill overall-fill"
+        [style.width.%]="overallProgress">
+      </div>
+    </div>
+
+    <div class="progress-details">
+      <span>
+        {{ employeesProcessed }} of {{ totalEmployees }} employees completed
+      </span>
+
+      <span>
+        {{ totalEmployees - employeesProcessed }} remaining
+      </span>
+    </div>
+
+  </section>
+
+  <!-- Current Employee Progress -->
+  <section class="employee-card">
+
+    <div class="card-heading">
+      <div>
+        <h3>Current Employee</h3>
+        <p>Employee currently being processed</p>
+      </div>
+
+      @if (isCompleted) {
+        <span class="status complete">Completed</span>
+      } @else {
+        <span class="status processing">Processing</span>
+      }
+    </div>
+
+    @if (!isCompleted) {
+
+      <div class="current-employee">
+
+        <span class="employee-label">Employee ID</span>
+
+        <h2>{{ currentEmployeeId }}</h2>
+
+      </div>
+
+      <div class="progress-details">
+        <span>Employee processing progress</span>
+        <strong>{{ currentEmployeeProgress }}%</strong>
+      </div>
+
+      <div class="progress-track employee-track">
+        <div
+          class="progress-fill employee-fill"
+          [style.width.%]="currentEmployeeProgress">
+        </div>
+      </div>
+
+    } @else {
+
+      <div class="completion-message">
+        <h3>All employees processed successfully!</h3>
+        <p>All {{ totalEmployees }} employees have been processed.</p>
+      </div>
+
+    }
+
+  </section>
+
+  <!-- Completion Message -->
+  @if (isCompleted) {
+
+    <div class="final-message">
+
+      <strong>Processing completed!</strong>
+
+      <p>All employee records have been processed.</p>
+
+      <button
+        type="button"
+        class="return-btn"
+        (click)="goToDashboard()">
+
+        Return to Dashboard
+        <span class="btn-arrow">→</span>
+
+      </button>
+
+    </div>
+
+  }
+
+</main>
